@@ -110,7 +110,7 @@ const AssistanceHome: React.FC = () => {
       <View style={styles.heroImage}>
         <Image
           source={goldenGateBridge}
-          style={StyleSheet.absoluteFill}
+          style={styles.heroBackgroundImage}
           resizeMode="cover"
         />
         <View style={styles.overlay}>
@@ -186,6 +186,13 @@ const styles = StyleSheet.create({
     width: "100%",
     height: 250,
     justifyContent: "flex-end",
+  },
+  // Repeats the container's width and height: Image otherwise overrides those
+  // styles with the asset's intrinsic size and escapes the container.
+  heroBackgroundImage: {
+    ...StyleSheet.absoluteFill,
+    width: "100%",
+    height: 250,
   },
   titleContainer: {
     flex: 1,

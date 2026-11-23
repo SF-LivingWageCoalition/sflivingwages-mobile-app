@@ -39,7 +39,7 @@ const CarouselImage: React.FC<CarouselImageProps> = ({ image, onPress }) => (
     <View style={styles.imageBackground}>
       <Image
         source={image.src}
-        style={[StyleSheet.absoluteFill, styles.imageBorder]}
+        style={[styles.imageBackgroundImage, styles.imageBorder]}
         resizeMode="cover"
       />
       <View style={styles.containerBody}>
@@ -61,7 +61,7 @@ const CarouselImageSmall: React.FC<CarouselImageProps> = ({
       <View style={styles.imageBackgroundSmall}>
         <Image
           source={image.src}
-          style={[StyleSheet.absoluteFill, styles.imageBorder]}
+          style={[styles.imageBackgroundSmallImage, styles.imageBorder]}
           resizeMode="cover"
         />
         <View style={styles.containerBody}>
@@ -140,7 +140,7 @@ const NewHomeScreen: React.FC<NewHomeScreenProps> = ({ navigation }) => {
           <View style={styles.background}>
             <Image
               source={goldenGateBridge}
-              style={StyleSheet.absoluteFill}
+              style={styles.backgroundImage}
               resizeMode="cover"
             />
             <View style={styles.header}>
@@ -411,6 +411,15 @@ const styles = StyleSheet.create({
     width: "100%",
     backgroundColor: colors.light.textPrimary,
   },
+  // Background images repeat their container's width and height. Image
+  // overrides those styles with the asset's intrinsic size otherwise, which
+  // escapes the container and leaves resizeMode a box of the wrong shape to
+  // cover.
+  backgroundImage: {
+    ...StyleSheet.absoluteFill,
+    width: "100%",
+    height: 256,
+  },
   containerBody: {
     flex: 1,
     alignItems: "center",
@@ -427,6 +436,11 @@ const styles = StyleSheet.create({
     width: bodyPageWidth - 10,
     height: 195,
   },
+  imageBackgroundImage: {
+    ...StyleSheet.absoluteFill,
+    width: bodyPageWidth - 10,
+    height: 195,
+  },
   imageBackgroundSmall: {
     flex: 1,
     alignContent: "center",
@@ -434,6 +448,11 @@ const styles = StyleSheet.create({
     width: 300,
     height: 300,
     padding: 8,
+  },
+  imageBackgroundSmallImage: {
+    ...StyleSheet.absoluteFill,
+    width: 300,
+    height: 300,
   },
   imageContent: {
     ...textStyles.bodyLarge,
