@@ -531,6 +531,7 @@ const styles = StyleSheet.create({
     elevation: 1,
     marginTop: 26,
     borderWidth: 2,
+    borderColor: colors.light.outline,
     width: "90%",
   },
   cardActions: {
