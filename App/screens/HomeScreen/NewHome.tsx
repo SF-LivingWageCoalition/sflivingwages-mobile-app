@@ -2,7 +2,7 @@ import { FontAwesome } from "@expo/vector-icons";
 import React from "react";
 import {
   Dimensions,
-  ImageBackground,
+  Image,
   Linking,
   ScrollView,
   StyleSheet,
@@ -10,7 +10,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { Divider } from "@rneui/themed";
 import Swiper from "react-native-swiper/src";
 import { WebView } from "react-native-webview";
 import MainButton from "../../components/MainButton";
@@ -37,15 +36,16 @@ const bodyPageWidth = Dimensions.get("window").width;
  */
 const CarouselImage: React.FC<CarouselImageProps> = ({ image, onPress }) => (
   <TouchableOpacity key={image.id} onPress={onPress}>
-    <ImageBackground
-      source={image.src}
-      style={styles.imageBackground}
-      imageStyle={styles.imageBorder}
-    >
+    <View style={styles.imageBackground}>
+      <Image
+        source={image.src}
+        style={[styles.imageBackgroundImage, styles.imageBorder]}
+        resizeMode="cover"
+      />
       <View style={styles.containerBody}>
         <Text style={styles.textEvent}>{image.title}</Text>
       </View>
-    </ImageBackground>
+    </View>
   </TouchableOpacity>
 );
 
@@ -58,15 +58,16 @@ const CarouselImageSmall: React.FC<CarouselImageProps> = ({
 }) => (
   <View style={styles.imageCarouselSmall}>
     <TouchableOpacity key={image.id} onPress={onPress}>
-      <ImageBackground
-        source={image.src}
-        style={styles.imageBackgroundSmall}
-        imageStyle={styles.imageBorder}
-      >
+      <View style={styles.imageBackgroundSmall}>
+        <Image
+          source={image.src}
+          style={[styles.imageBackgroundSmallImage, styles.imageBorder]}
+          resizeMode="cover"
+        />
         <View style={styles.containerBody}>
           <Text style={styles.textCampaignsImg}>{image.title}</Text>
         </View>
-      </ImageBackground>
+      </View>
     </TouchableOpacity>
   </View>
 );
@@ -136,7 +137,12 @@ const NewHomeScreen: React.FC<NewHomeScreenProps> = ({ navigation }) => {
       <View style={styles.container}>
         {/* Top background section: Who we Are */}
         <View style={styles.topBackground}>
-          <ImageBackground source={goldenGateBridge} style={styles.background}>
+          <View style={styles.background}>
+            <Image
+              source={goldenGateBridge}
+              style={styles.backgroundImage}
+              resizeMode="cover"
+            />
             <View style={styles.header}>
               <Text style={styles.imageTitle}>
                 {translate("whoWeAreHeader.title")}
@@ -153,7 +159,7 @@ const NewHomeScreen: React.FC<NewHomeScreenProps> = ({ navigation }) => {
                 />
               </View>
             </View>
-          </ImageBackground>
+          </View>
         </View>
 
         {/* Main content section */}
@@ -315,7 +321,7 @@ const NewHomeScreen: React.FC<NewHomeScreenProps> = ({ navigation }) => {
 
           {/* Social media section */}
           <View style={styles.socialMediaArea}>
-            <Divider style={styles.divider} />
+            <View style={styles.divider} />
             <Text style={styles.follow}>Follow Us</Text>
             <View style={styles.socialMediaView}>
               <MainButton
@@ -405,6 +411,15 @@ const styles = StyleSheet.create({
     width: "100%",
     backgroundColor: colors.light.textPrimary,
   },
+  // Background images repeat their container's width and height. Image
+  // overrides those styles with the asset's intrinsic size otherwise, which
+  // escapes the container and leaves resizeMode a box of the wrong shape to
+  // cover.
+  backgroundImage: {
+    ...StyleSheet.absoluteFill,
+    width: "100%",
+    height: 256,
+  },
   containerBody: {
     flex: 1,
     alignItems: "center",
@@ -421,6 +436,11 @@ const styles = StyleSheet.create({
     width: bodyPageWidth - 10,
     height: 195,
   },
+  imageBackgroundImage: {
+    ...StyleSheet.absoluteFill,
+    width: bodyPageWidth - 10,
+    height: 195,
+  },
   imageBackgroundSmall: {
     flex: 1,
     alignContent: "center",
@@ -428,6 +448,11 @@ const styles = StyleSheet.create({
     width: 300,
     height: 300,
     padding: 8,
+  },
+  imageBackgroundSmallImage: {
+    ...StyleSheet.absoluteFill,
+    width: 300,
+    height: 300,
   },
   imageContent: {
     ...textStyles.bodyLarge,
@@ -506,6 +531,7 @@ const styles = StyleSheet.create({
     elevation: 1,
     marginTop: 26,
     borderWidth: 2,
+    borderColor: colors.light.outline,
     width: "90%",
   },
   cardActions: {
@@ -537,6 +563,7 @@ const styles = StyleSheet.create({
   },
   divider: {
     borderWidth: 0.5,
+    borderColor: colors.light.outline,
     shadowColor: colors.light.shadow,
     shadowOffset: { width: 1, height: 1 },
     shadowOpacity: 0.3,
