@@ -25,7 +25,7 @@ export function mapZodErrorToFormErrors(
       return typeof first === "number" ? String(first) : String(first);
     });
 
-  zodError.errors.forEach((issue) => {
+  zodError.issues.forEach((issue) => {
     const key = normalizer(issue.path as Array<string | number>);
     if (key) {
       if (!fieldErrors[key]) fieldErrors[key] = issue.message;

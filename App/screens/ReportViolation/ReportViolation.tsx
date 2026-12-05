@@ -119,8 +119,9 @@ const ReportViolation: React.FC = () => {
     });
     if (!result.success) {
       const fieldErrors: { [key: string]: string } = {};
-      result.error.errors.forEach((err) => {
-        if (err.path[0]) fieldErrors[err.path[0]] = err.message;
+      result.error.issues.forEach((err) => {
+        const field = err.path[0];
+        if (typeof field === "string") fieldErrors[field] = err.message;
       });
       setErrors(fieldErrors);
       return;
