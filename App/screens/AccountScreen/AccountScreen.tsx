@@ -237,12 +237,12 @@ const AccountScreen: React.FC<AccountScreenProps> = ({ navigation }) => {
         <View style={styles.container}>
           <AccountScreenHeader />
           {/* Account Menu */}
-          {isLoggedIn && (
+          {/* {isLoggedIn && (
             <AccountScreenMenu
               navigation={navigation}
               onOpenSubScreen={onOpenAccountSubScreen}
             />
-          )}
+          )} */}
           {/* Auth Buttons */}
           {isLoggedIn ? (
             <>
